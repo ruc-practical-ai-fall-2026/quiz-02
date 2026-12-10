@@ -16,6 +16,11 @@ dev = ["pytest", "ruff"]
 [tool.uv]
 package = false
 
+[tool.pytest.ini_options]
+filterwarnings = [
+    'ignore:PyTorch not found\. Not importing DeepZ or Interval Bound Propagation functionality:UserWarning',
+]
+
 [tool.ruff]
 line-length = 79
 target-version = "py313"
