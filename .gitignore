@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated quiz outputs and disposable downloaded data or models
+/outputs/
+/data/
+/models/*.pkl
+/models/*.pickle
+/models/*.joblib
+/models/*.pt
+/models/*.pth
+/models/*.onnx
