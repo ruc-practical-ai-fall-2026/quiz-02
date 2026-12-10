@@ -1,7 +1,7 @@
 """problem_02.py - adversarial attack (20/40 points)
 
 Write the lines of code to fill in the blanks and make the unit tests pass.
-Pay attention to the instructions in the function docstring carefully. Partial
+Pay close attention to the instructions in the function docstring. Partial
 credit will be awarded for non-passing unit tests.
 
 Problems and parts of problems do not depend on each other. Be sure to move on
@@ -11,11 +11,12 @@ to the next problem if you get stuck on one problem.
 `Ctrl` + `/`.
 
 Functions:
-    problem_02: Function to execute problem_02, returns the accuracy of a basic
-        ML problem after an attack has been applied.
+    problem_02: Returns the accuracy of a basic ML problem after an attack
+        has been applied.
 """
 
 import numpy as np
+from art.attacks.evasion import HopSkipJump  # noqa: F401
 from art.estimators.classification import SklearnClassifier
 from art.utils import load_mnist
 from sklearn.ensemble import RandomForestClassifier
@@ -24,14 +25,14 @@ from sklearn.ensemble import RandomForestClassifier
 def problem_02() -> np.ndarray:
     """Problem 02 (20 points).
 
-    In this problem, you must use the adversarial robustness toolkit (ART) to
+    In this problem, you must use the Adversarial Robustness Toolbox (ART) to
     execute a HopSkipJump (HSJ) attack on a set of test samples.
 
     Use ART to instantiate the HSJ attack on the given classifier and then use
     the attack you instantiate to attack the samples in `samples_to_attack`.
 
-    Ensure that what you return is saved in the variable `x_test_adversarial`
-    so that the line after your code,
+    Save the adversarial samples in the variable `x_test_adversarial`
+    so that the following line
 
     ```
     predictions = classifier.predict(x_test_adversarial)
@@ -40,8 +41,8 @@ def problem_02() -> np.ndarray:
     works without errors.
 
     Functions:
-        problem_02: Function to execute problem_02, returns the accuracy of
-        inference on a set of samples after an attack is applied.
+        problem_02: Returns the accuracy of inference on a set of samples
+            after an attack is applied.
     """
     (x_train, y_train), (x_test, y_test), min_pixel_value, max_pixel_value = (
         load_mnist()

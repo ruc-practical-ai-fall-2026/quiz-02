@@ -1,7 +1,7 @@
 """problem_01.py - local explainability for tabular data (20/40 points)
 
 Write the lines of code to fill in the blanks and make the unit tests pass.
-Pay attention to the instructions in the function docstring carefully. Partial
+Pay close attention to the instructions in the function docstring. Partial
 credit will be awarded for non-passing unit tests.
 
 Problems and parts of problems do not depend on each other. Be sure to move on
@@ -11,8 +11,7 @@ to the next problem if you get stuck on one problem.
 `Ctrl` + `/`.
 
 Functions:
-    problem_01: Function to execute problem_01, returns the key of the least
-        important feature (should be 1 if correct).
+    problem_01: Returns the one-based number of the least important feature.
 """
 
 import lime
@@ -34,23 +33,16 @@ def problem_01():
     that LIME expects.
 
     Pass the explainer the sample at index `explain_index`, the reference to
-    the classifier function, and the number of features. Return the explanation
-    as a variable called `explanation` such that the code after your code,
-
-    ```
-        least_important_feature = min(
-            explanation.local_exp, key=explanation.local_exp.get
-        )
-    ```
-
-    runs without error and the function ultimately returns the key associated
-    with the least important feature.
+    the classifier function, and the number of features. Store the explanation
+    in a variable called `explanation`. The code below the marked area uses
+    the explanation for class 1 to find the feature with the smallest
+    absolute weight.
 
     Only edit the code **inside** the marked area. Partial credit will be
     awarded for code that does not pass the unit test.
 
     Returns:
-        The key of the least important feature (should be 1 if correct).
+        The one-based feature number, as shown in `feature_names`.
     """
     x, y = generate_challenge_dataset(n_useless_features=1)
 
@@ -81,11 +73,11 @@ def problem_01():
 
     # **** End of your code ***************************************************
 
-    least_important_feature = min(
-        explanation.local_exp, key=explanation.local_exp.get
+    feature_index, _ = min(
+        explanation.local_exp[1], key=lambda feature: abs(feature[1])
     )
 
-    return least_important_feature
+    return int(feature_names[feature_index])
 
 
 if __name__ == "__main__":

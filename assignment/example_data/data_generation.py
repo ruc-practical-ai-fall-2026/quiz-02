@@ -44,9 +44,8 @@ def generate_challenge_dataset(n_useless_features=1, n_challenge_rows=400):
     sigma_useless = 1
     sigma_useful = 1
 
-    # Build a list of the means of each feature of the form such that the first
-    # entries are the means of each useless feature and the second entries are
-    # the means of each useful feature.
+    # List the feature means, with the useless features first and the useful
+    # features second.
     mu1 = [
         base_mu_useless,
     ] * n_useless_features + [

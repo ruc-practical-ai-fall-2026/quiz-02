@@ -1,6 +1,7 @@
 """Checks for the adversarial attack problem without downloading MNIST."""
 
 import numpy as np
+from art.attacks import evasion
 
 import assignment.problem_02 as problem
 
@@ -10,8 +11,9 @@ def test_problem_02_attacks_samples_with_classifier(monkeypatch):
     x_train = np.zeros((40, 28, 28, 1), dtype=np.float32)
     x_train[20:] = 1
     y_train = np.eye(2)[np.repeat([0, 1], 20)]
-    x_test = np.zeros((20, 28, 28, 1), dtype=np.float32)
-    y_test = np.eye(2)[np.zeros(20, dtype=int)]
+    x_test = np.zeros((24, 28, 28, 1), dtype=np.float32)
+    x_test[20:] = 1
+    y_test = np.eye(2)[np.array([0] * 20 + [1] * 4)]
     monkeypatch.setattr(
         problem,
         "load_mnist",
@@ -27,11 +29,12 @@ def test_problem_02_attacks_samples_with_classifier(monkeypatch):
             calls.append("initialized")
 
         def generate(self, x):
-            np.testing.assert_array_equal(x, x_test.reshape(20, 28 * 28))
+            np.testing.assert_array_equal(x, x_test[:20].reshape(20, 28 * 28))
             calls.append("generated")
             return np.ones_like(x)
 
     monkeypatch.setattr(problem, "HopSkipJump", FakeAttack)
+    monkeypatch.setattr(evasion, "HopSkipJump", FakeAttack)
 
     assert problem.problem_02() == 0.0
     assert calls == ["initialized", "generated"]
