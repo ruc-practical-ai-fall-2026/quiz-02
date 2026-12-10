@@ -56,11 +56,11 @@ def problem_01():
 
     clf.fit(x_train, y_train)
 
-    explain_index = 200
+    explain_index = 200  # noqa: F841 - used in the student answer
     num_features = x.shape[1]
     feature_names = [str(idx) for idx in range(1, num_features + 1)]
 
-    explainer = lime.lime_tabular.LimeTabularExplainer(
+    explainer = lime.lime_tabular.LimeTabularExplainer(  # noqa: F841
         x,
         mode="classification",
         feature_names=feature_names,
@@ -74,7 +74,8 @@ def problem_01():
     # **** End of your code ***************************************************
 
     feature_index, _ = min(
-        explanation.local_exp[1], key=lambda feature: abs(feature[1])
+        explanation.local_exp[1],  # noqa: F821
+        key=lambda feature: abs(feature[1]),
     )
 
     return int(feature_names[feature_index])

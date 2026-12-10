@@ -22,7 +22,7 @@ from art.utils import load_mnist
 from sklearn.ensemble import RandomForestClassifier
 
 
-def problem_02() -> np.ndarray:
+def problem_02() -> float:
     """Problem 02 (20 points).
 
     In this problem, you must use the Adversarial Robustness Toolbox (ART) to
@@ -70,14 +70,15 @@ def problem_02() -> np.ndarray:
     print(f"Accuracy on benign test examples: {benign_accuracy * 100}%")
 
     n_test_samples = 20
-    samples_to_attack = x_test[0:n_test_samples]
+    samples_to_attack = x_test[0:n_test_samples]  # noqa: F841
 
     # **** Start of your code *************************************************
     # Create a HopSkipJump attack and use it to attack the samples_to_attack
     # Return a variable x_test_adversarial with the attacked samples
+
     # **** End of your code ***************************************************
 
-    predictions = classifier.predict(x_test_adversarial)
+    predictions = classifier.predict(x_test_adversarial)  # type: ignore[name-defined]  # noqa: F821
     accuracy = (
         np.sum(
             np.argmax(predictions, axis=1)
@@ -86,7 +87,7 @@ def problem_02() -> np.ndarray:
         / n_test_samples
     )
     print(f"Accuracy on adversarial test examples: {accuracy * 100}%")
-    return accuracy
+    return float(accuracy)
 
 
 if __name__ == "__main__":

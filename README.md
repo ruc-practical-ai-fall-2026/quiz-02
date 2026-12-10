@@ -35,6 +35,12 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
+Check types with:
+
+```bash
+uv run mypy .
+```
+
 ## License
 
 This repository is provided under the MIT license. See `LICENSE`.
