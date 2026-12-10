@@ -8,6 +8,9 @@ and `assignment/problem_02.py`. Enter your code in the marked answer areas.
 Leave the supporting code outside those areas unchanged. Each problem is worth
 20 points, for 40 points total. Each problem is independent.
 
+Note that running Problem 02 directly downloads the MNIST dataset if it is not
+already cached. Its pytest test runs offline without downloading MNIST.
+
 Use Python 3.13 or newer and [uv](https://docs.astral.sh/uv/). From the
 repository root, install dependencies and run any available tests with:
 
@@ -16,8 +19,7 @@ uv sync --locked
 uv run pytest
 ```
 
-To run a single problem's tests, use `uv run pytest tests/test_problem_01.py`
-or `uv run pytest tests/test_problem_02.py`.
+The tests are expected to fail until the answers are filled in.
 
 ## Testing Individual Problems
 

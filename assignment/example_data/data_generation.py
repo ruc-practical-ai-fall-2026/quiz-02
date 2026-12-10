@@ -1,7 +1,14 @@
+from collections.abc import Sequence
+
 import numpy as np
+from numpy.typing import NDArray
 
 
-def generate_class_distribution(means, standard_deviations, n_samples):
+def generate_class_distribution(
+    means: Sequence[float],
+    standard_deviations: Sequence[float],
+    n_samples: int,
+) -> NDArray[np.float64]:
     features = []
     for mean, standard_deviation in zip(means, standard_deviations):
         feature = np.random.normal(mean, standard_deviation, n_samples)
@@ -11,12 +18,12 @@ def generate_class_distribution(means, standard_deviations, n_samples):
 
 
 def generate_dataset(
-    class1_means,
-    class1_standard_deviations,
-    class2_means,
-    class2_standard_deviations,
-    n_samples_per_class,
-):
+    class1_means: Sequence[float],
+    class1_standard_deviations: Sequence[float],
+    class2_means: Sequence[float],
+    class2_standard_deviations: Sequence[float],
+    n_samples_per_class: int,
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     x1 = generate_class_distribution(
         class1_means, class1_standard_deviations, n_samples_per_class
     )
@@ -32,7 +39,9 @@ def generate_dataset(
     return x_features, y_targets
 
 
-def generate_challenge_dataset(n_useless_features=1, n_challenge_rows=400):
+def generate_challenge_dataset(
+    n_useless_features: int = 1, n_challenge_rows: int = 400
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     n_useful_features = 15
 
     base_mu_useless = 0

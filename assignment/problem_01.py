@@ -22,7 +22,7 @@ from sklearn.model_selection import train_test_split
 from assignment.example_data.data_generation import generate_challenge_dataset
 
 
-def problem_01():
+def problem_01() -> int:
     """Problem 01 (20 points).
 
     This problem involves using LIME to explain a classifier's decisions.
@@ -74,7 +74,7 @@ def problem_01():
     # **** End of your code ***************************************************
 
     feature_index, _ = min(
-        explanation.local_exp[1],  # noqa: F821
+        explanation.local_exp[1],  # type: ignore[name-defined]  # noqa: F821
         key=lambda feature: abs(feature[1]),
     )
 
